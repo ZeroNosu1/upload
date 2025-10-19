@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+model Student { 
+  id         String             @id // รหัสนิสิต 
+  name       String 
+  activities StudentActivity[] 
+} 
+ 
+model StudentActivity { 
+  id        Int                     @id @default(autoincrement()) 
+  title     String 
+  detail    String? 
+  date      DateTime 
+  studentId String 
+  student   Student                 @relation(fields: [studentId], references: [id]) 
+  photos    StudentActivityPhoto[] 
+} 
+ 
+model StudentActivityPhoto { 
+  id         Int             @id @default(autoincrement()) 
+  filename   String 
+  url        String 
+  createdAt  DateTime        @default(now()) 
+  activityId Int 
+  activity   StudentActivity @relation(fields: [activityId], references: [id]) 
+}
